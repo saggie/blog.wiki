@@ -8,3 +8,9 @@
     Default region name [None]: ap-northeast-1
     Default output format [None]: json
     ```
+
+- ECR にログイン
+
+    ```
+    $ aws ecr get-login-password --region ap-northeast-1 | docker login --username AWS --password-stdin ＜アカウントID＞.dkr.ecr.ap-northeast-1.amazonaws.com
+    ```
