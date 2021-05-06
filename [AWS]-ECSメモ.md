@@ -1,5 +1,8 @@
-- AWS CLI v2 のインストール
-- `aws configure`
+## DockerイメージをECRにプッシュ
+
+1. AWS CLI v2 のインストール
+
+1. `aws configure`
 
     ```
     $ aws configure
@@ -9,8 +12,20 @@
     Default output format [None]: json
     ```
 
-- ECR にログイン
+1. ECR にログイン
 
     ```
     $ aws ecr get-login-password --region ap-northeast-1 | docker login --username AWS --password-stdin ＜アカウントID＞.dkr.ecr.ap-northeast-1.amazonaws.com
+    ```
+
+1. Dcokerイメージにタグ付け
+
+    ```
+    docker tag ＜DockerイメージID＞ ＜アカウントID＞.dkr.ecr.ap-northeast-1.amazonaws.com/＜イメージ名＞
+    ```
+
+1. プッシュ実行
+
+    ```
+    $ docker push ＜アカウントID＞.dkr.ecr.ap-northeast-1.amazonaws.com/＜イメージ名＞:latest
     ```
