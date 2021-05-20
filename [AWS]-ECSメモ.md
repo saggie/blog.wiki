@@ -1,4 +1,4 @@
-## DockerイメージをECRにプッシュ
+## ローカル環境でDockerイメージをECRにプッシュ
 
 1. AWS CLI v2 のインストール
 
