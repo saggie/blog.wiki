@@ -21,11 +21,17 @@
 1. Dcokerイメージにタグ付け
 
     ```
-    docker tag ＜DockerイメージID＞ ＜アカウントID＞.dkr.ecr.ap-northeast-1.amazonaws.com/＜イメージ名＞
+    docker tag ＜DockerイメージID＞ ＜アカウントID＞.dkr.ecr.ap-northeast-1.amazonaws.com/＜イメージ名＞:＜タグ名＞
+    ```
+
+1. ECRレジストリを作成
+
+    ```
+    aws ecr create-repository --repository-name ＜イメージ名＞ --region ap-northeast-1
     ```
 
 1. プッシュ実行
 
     ```
-    $ docker push ＜アカウントID＞.dkr.ecr.ap-northeast-1.amazonaws.com/＜イメージ名＞:latest
+    $ docker push ＜アカウントID＞.dkr.ecr.ap-northeast-1.amazonaws.com/＜イメージ名＞:＜タグ名＞
     ```
